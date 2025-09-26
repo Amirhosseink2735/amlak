@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'django_render_partial',
     "django.contrib.humanize",
     "apps.main.apps.MainConfig",
+    "apps.accounts.apps.AccountsConfig",
 ]
 
 MIDDLEWARE = [
