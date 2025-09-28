@@ -1,0 +1,48 @@
+{% extends "main_template2.html" %}
+
+
+{% block title %}ورود{% endblock title %}
+
+
+{% block content %}
+
+<section class="relative flex items-center justify-center min-h-screen">
+    <div class="flex flex-col w-[27rem] z-50 bg-Dark-8 text-white py-6 sm:py-8 md:py-10 lg:py-12 px-4 sm:px-6 md:px-6 lg:px-8 rounded-2xl shadow-md mx-5">
+        <!-- logo -->
+        <div class="size-25 mx-auto">
+            <img src="{{media_url}}Image/logo/Logo.png" class="size-25 mx-auto" alt="">
+        </div>
+        <!-- info -->
+        <form action="#" method="post" class="mt-6">
+            {% csrf_token %}
+            <h4 class="font-IRANYekan-Bold text-xl mb-3">ورود </h4>
+        <div class="flex items-center justify-between gap-x-3 px-3 w-full h-12 sm:h-14 md:h-16 rounded-xl mt-8 bg-Dark-10">
+            {{form.mobile_number}}
+            <p id="text-error" class="text-white text-sm/[1.25rem] mt-[.625rem] font-IRANYekan-Light"></p>
+        </div>
+        <div class="flex items-center justify-between gap-x-3 px-3 w-full h-12 sm:h-14 md:h-16 rounded-xl mt-8 bg-Dark-10">
+            {{form.password1}}
+            <p id="text-error" class="text-white text-sm/[1.25rem] mt-[.625rem] font-IRANYekan-Light"></p>
+        </div>
+            <button id="submit-btn" type="submit" class="w-full h-12 bg-Primary text-lg font-IRANYekan-Medium text-white rounded-lg mt-5 cursor-pointer">ورود</button>
+
+            <a href="#" class="block text-center mt-6 font-IRANYekan-Light text-sm text-Dark-60">
+                ورود شما به معنای پزیرش
+                <span class="text-Primary font-IRANYekan-Light text-sm">قوانین سایت</span>
+                است
+            </a>
+        </form>
+    </div>
+</section>
+
+
+
+
+
+{% endblock content %}
+
+
+
+
+
+

@@ -4,7 +4,7 @@ from django.utils import timezone
 from utils import FileUpload
 
 class CustomuserManager(BaseUserManager):
-    def create_user(self,mobile_number,password,name='',family='',email=None):
+    def create_user(self,mobile_number,password,is_active,name='',family='',email=None):
         user=self.model(
             mobile_number=mobile_number,
             name=name,
@@ -13,6 +13,7 @@ class CustomuserManager(BaseUserManager):
             
         )
         user.set_password(password)
+        user.is_active=True
         user.save()
         return user
         

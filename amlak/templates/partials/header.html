@@ -8,10 +8,17 @@
     <nav class="hidden lg:flex items-center justify-between absolute top-0 right-0 left-0 w-full xl:max-w-[96%] h-[142px] px-10 xl:px-15 mx-auto font-IRANYekan-Light text-xl text-nowrap">
         <!-- register estate -->
         <div class="flex items-center gap-x-5">
-            <a class="border border-white px-8 py-2 rounded-full text-base" href="#">ثبت اگهی</a>
-            <a href="#" class="flex-center size-10 border border-white rounded-full">
-                <svg class="size-5"><use href="#user"></use></svg>
+            {% if user.is_authenticated %}
+            <a href="{% url "accounts:logout_user" %}" class="flex-center size-10 border border-white rounded-full">
+                خروج
             </a>
+            {% else %}
+            <a class="border border-white px-8 py-2 rounded-full text-base" href="#">ثبت اگهی</a>
+            
+            <a href="{% url "accounts:checkuser" %}" class="flex-center size-10 border border-white rounded-full">
+                
+            </a>
+            {% endif %}
         </div>
 
         <!-- list -->

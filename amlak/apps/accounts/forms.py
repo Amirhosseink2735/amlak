@@ -18,6 +18,7 @@ class UsercreationsForm(forms.ModelForm):
         pass2=self.cleaned_data["password2"]
         if pass1 and pass2 and pass1!=pass2:
             raise ValidationError("رمز و تکرار ان یکی نمیباشد")
+        return pass1
 
     def save(self,commit=True):
         user=super().save(commit=False)
@@ -35,12 +36,51 @@ class UserchangeForm(forms.ModelForm):
         fields=["mobile_number","password","email","name","family","gender","is_active","is_admin"]
         
         
+#فرم برای چک کردن کاربر
+class CheckUserForm(forms.Form):
+    mobile_number=forms.CharField(label="",error_messages={"required":"این فیلد اجباریست"},widget=forms.TextInput(attrs={"class":"block mt-3 p-3 placeholder:text-Dark-60 text-base w-full bg-Dark-10 h-12 appearance-none font-IRANYekan-Light rounded-xl","placeholder":"شماره تلفن","id":"phone-number"}))
+    
+
+#فرم برای ثبت نام کاربر 
+class RegisterForm(forms.Form):
+    mobile_number=forms.CharField(label="",error_messages={"required":"لطفا شماره موبایل را وارد کنید "},
+                                  widget=forms.TextInput(attrs={"class":"text-white placeholder:text-Dark-60 w-full font-IRANYekan-Light text-sm md:text-base outline-none",
+                                                                "placeholder":"شماره موبایل ","id":"username-input"}))
+
+    password1=forms.CharField(label="",error_messages={"required":"لطفا شماره موبایل را وارد کنید "},
+                                  widget=forms.PasswordInput(attrs={"class":"text-white placeholder:text-Dark-60 w-full font-IRANYekan-Light text-sm md:text-base outline-none",
+                                                                "placeholder":"رمز عبور","id":"password-input"}))
+    
+    password2=forms.CharField(label="",error_messages={"required":"لطفا شماره موبایل را وارد کنید "},
+                                  widget=forms.PasswordInput(attrs={"class":"text-white placeholder:text-Dark-60 w-full font-IRANYekan-Light text-sm md:text-base outline-none",
+                                                                "placeholder":"تکرار رمز عبور ","id":"password-input2"}))
+    
+    def clean_password1(self):
+        pass1=self.cleaned_data.get("password1")
+        pass2=self.cleaned_data.get("password2")
+        if pass1 and pass2 and pass1!=pass2:
+            raise ValidationError("رمز عبور و تکرار ان یکسان نیست ")
+        return pass1
+    def save(self,commit=True):
+        user=super().save(commit=False)
+        user.set_password(self.cleaned_data["password2"])
+        if commit:
+            user.save()
+            return user
 
 
 
 
+class LoginUserForm(forms.Form):
+    
+    mobile_number=forms.CharField(label="",error_messages={"required":"لطفا شماره موبایل را وارد کنید "},
+                                  widget=forms.TextInput(attrs={"class":"text-white placeholder:text-Dark-60 w-full font-IRANYekan-Light text-sm md:text-base outline-none",
+                                                                "placeholder":"شماره موبایل ","id":"username-input"}))
 
-
-
+    password1=forms.CharField(label="",error_messages={"required":"لطفا شماره موبایل را وارد کنید "},
+                                  widget=forms.PasswordInput(attrs={"class":"text-white placeholder:text-Dark-60 w-full font-IRANYekan-Light text-sm md:text-base outline-none",
+                                                                "placeholder":"رمز عبور","id":"password-input"}))
+    
+    
 
 

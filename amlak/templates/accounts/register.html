@@ -1,0 +1,61 @@
+{% extends "main_template2.html" %}
+
+
+
+{% block content %}
+
+<section class="relative flex items-center justify-center min-h-screen py-10 text-white">
+    <div class="flex flex-col w-full max-w-sm md:max-w-md z-50 bg-Dark-8 py-6 md:py-10 px-4 md:px-6 rounded-2xl shadow-2xl mx-5">
+        <!-- logo -->
+        <div class="size-20 sm:size-24 md:size-28 mx-auto">
+            <img src="{{media_url}}Image/logo/Logo.png" class="size-20 sm:size-24 md:size-28 object-contain mx-auto" alt="logo">
+        </div>
+        <!-- info -->
+        <form action="#" method="post" class="mt-6">
+           {% csrf_token %}
+            <h4 class="font-IRANYekan-Medium text-xl md:text-2xl text-center mb-3">ثبت نام</h4>
+            <p class="font-IRANYekan-Light text-Dark-60 text-sm md:text-base leading-7 text-center">به شماره موبایل حساب کاربری وجود ندارد برای ثبت نام اطلاعات زیر را تکمیل کنید</p>
+
+            <!-- user name -->
+            <div class="flex items-center justify-between gap-x-3 px-3 w-full h-12 sm:h-14 md:h-16 rounded-xl mt-8 bg-Dark-10">
+                <label for="username-input" class="hidden"></label>
+                {{form.mobile_number}}
+                <span>
+                    <svg class="size-5 text-Gray-10"><use href="#user"></use></svg>
+                </span>
+            </div>
+
+            <!-- email -->
+            <div class="flex items-center justify-between gap-x-3 px-3 w-full h-12 sm:h-14 md:h-16 rounded-xl mt-8 bg-Dark-10">
+                <label for="email-input" class="hidden"></label>
+                    {{form.password1}}
+                <span>
+                    <svg class="size-5 text-Gray-10"><use href="#envelope"></use></svg>
+                </span>
+            </div>
+
+            <!-- password -->
+            <div class="flex items-center justify-between gap-x-3 px-3 w-full h-12 sm:h-14 md:h-16 rounded-xl mt-8 bg-Dark-10">
+                <label for="password-input" class="hidden"></label>
+                {{form.password2}}
+
+                <button type="submit" id="toggle-password">
+                    <svg class="size-5 text-Gray-10"><use href="#lock-closed"></use></svg>
+                </button>
+            </div>
+
+
+            <button id="submit-btn" type="submit" class="w-full h-12 bg-[#254EF0] text-base md:text-lg font-IRANYekan-Medium text-white rounded-lg mt-6">ثبت نام</button>
+        </form>
+    </div>
+</section>
+
+
+
+
+
+{% endblock content %}
+
+
+
+
