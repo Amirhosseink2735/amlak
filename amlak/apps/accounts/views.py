@@ -8,9 +8,15 @@ from django.contrib.auth import login,logout,authenticate
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Q
 from django.contrib.auth.hashers import check_password
-
+    
+#----------------------------------------------------------------  
 #کلاسی ک چک میکند کاربر قبلا ثبت نام گرده یا خیر 
 class CheckUser(View):
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated:
+            return redirect("main:index")
+        return super().dispatch(request, *args, **kwargs)
+    
     def get(self,request):
         form=CheckUserForm()
         return render(request,"accounts/check_user.html",{"form":form})
@@ -32,11 +38,16 @@ class CheckUser(View):
                 messages.error(request,"کاربری با این شماره تلفن پیدا نشد لطفا ثبت نام بکنید ","danger")
                 return redirect("accounts:register")
 
-                
-            
+    
+#----------------------------------------------------------------  
             
 #کلاسی برای ثبت نام کاربر 
 class RegisterUser(View):
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated:
+            return redirect("main:index")
+        return super().dispatch(request, *args, **kwargs)
+    
     def get(self,request):
         form=RegisterForm()
         return render(request,"accounts/register.html",{"form":form})
@@ -63,10 +74,16 @@ class RegisterUser(View):
             messages.error(request,"فرم معتبر نیست ","danger")
             return redirect("accounts:register")
     
-                
+    
+#----------------------------------------------------------------                  
      
 #کلاس برای ورود کاربر
 class LoginUser(View):
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated:
+            return redirect("main:index")
+        return super().dispatch(request, *args, **kwargs)
+    
     def get(self,request):
         
         form=LoginUserForm()
@@ -96,7 +113,8 @@ class LoginUser(View):
             messages.error(request,"فرم نامعتبر است ","danger")
             return redirect("main:index")           
             
-
+    
+#----------------------------------------------------------------  
 
 #تابعی که باعث  خروج کابر میشه 
 
@@ -106,7 +124,8 @@ def logout_user(request):
     return redirect("main:index")
 
 
-
+    
+#----------------------------------------------------------------  
      
      
      

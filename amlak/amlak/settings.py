@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "django.contrib.humanize",
     "apps.main.apps.MainConfig",
     "apps.accounts.apps.AccountsConfig",
+    "apps.homes.apps.HomesConfig",
 ]
 
 MIDDLEWARE = [
