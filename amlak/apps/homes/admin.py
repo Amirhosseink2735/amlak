@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import City,HomeGroup,Homes,Feature,FeatureValue,HomeFeature,HomeGallery
+from .models import City,HomeGroup,Homes,Feature,FeatureValue,HomeFeature,HomeGallery,About
 #----------------------------------------------------------------
 
 @admin.register(City)
@@ -70,7 +70,12 @@ class FeatureAdmin(admin.ModelAdmin):
     
 #----------------------------------------------------------------
 
+@admin.register(About)
 
+class AboutAdmin(admin.ModelAdmin):
+    list_display=("name","family","mobile_number","is_call")
+    list_filter=("is_call",)
+    list_editable=("is_call",)
 
 
 

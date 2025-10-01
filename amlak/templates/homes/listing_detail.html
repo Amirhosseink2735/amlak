@@ -1,0 +1,389 @@
+{% extends "main_template3.html" %}
+{% load humanize %}
+
+
+
+
+
+{% block content %}
+
+
+<main class="custom-container w-full mx-auto mt-10 sm:mt-13 md:mt-16 lg:mt-20 h-auto">
+    <!-- properties image -->
+    <section>
+        <div id="property-thumbnail" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 2xl:grid-cols-8 items-center px-2 py-3 sm:p-3 md:p-4 lg:p-5 bg-Dark-8 gap-x-2 sm:gap-x-3 md:gap-x-4 lg:gap-x-5 **:rounded-lg w-full">
+            <!--
+                <div class=`relative max-h-[94px] cursor-pointer`>
+                    <img loading="lazy" src=`./public/Image/property/1.png` alt=`property image` class=`size-full max-h-[94px] object-cover object-center`>
+                    <div class=`absolute inset-0 size-full bg-Dark-10/50 hidden`></div>
+                </div>
+              -->
+        </div>
+        <!-- image -->
+        <div id="preview-image" class="container mx-auto grid sm:grid-cols-2 hide-second gap-x-[30px] w-full h-[249px] sm:h-[300px] md:h-[400px] lg:h-[507px] xl:h-[583px] mt-2.5 sm:mt-4 md:mt-6 lg:mt-[30px] **:rounded-lg px-3">
+            <div class="h-[249px] sm:h-[300px] md:h-[400px] lg:h-[507px] xl:h-[583px]">
+                <img loading="lazy" id="thumbnail-image-0" src="{{media_url}}{{home.image_name}}" class="size-full max-h-[249px] sm:max-h-[300px] md:max-h-[400px] lg:max-h-[507px] xl:max-h-[583px] object-cover object-center" alt="property image">
+           
+            </div>
+           {% for image in gallery_images %}
+            <div class="h-[249px] sm:h-[300px] md:h-[400px] lg:h-[507px] xl:h-[583px]">
+                <img loading="lazy" src="{{media_url}}{{image.image_name}}" class="size-full max-h-[249px] sm:max-h-[300px] md:max-h-[400px] lg:max-h-[507px] xl:max-h-[583px] object-cover object-center" alt="property image">
+            </div>
+            {% endfor %}
+        </div>
+        <!-- Alignment -->
+        <div class="flex items-center gap-x-3 text-white justify-between w-[fit-content] h-15 bg-Dark-8 mt-5 mx-auto rounded-full p-2">
+            <div id="prev-Image" class="flex-center bg-Dark-10 size-12 rounded-full border border-Dark-15 cursor-pointer">
+                <svg class="size-6"><use href="#arrow-right-mini"></use></svg>
+            </div>
+            <div id="pagination-line" class="flex items-center gap-x-1">
+                <div class="w-3 h-1 lg:w-5 rounded-full bg-[#703BF7]"></div>
+                <div class="w-3 h-1 lg:w-5 rounded-full bg-Dark-30"></div>
+                <div class="w-3 h-1 lg:w-5 rounded-full bg-Dark-30"></div>
+                <div class="w-3 h-1 lg:w-5 rounded-full bg-Dark-30"></div>
+                <div class="w-3 h-1 lg:w-5 rounded-full bg-Dark-30"></div>
+                <div class="w-3 h-1 lg:w-5 rounded-full bg-Dark-30"></div>
+                <div class="w-3 h-1 lg:w-5 rounded-full bg-Dark-30"></div>
+                <div class="w-3 h-1 lg:w-5 rounded-full bg-Dark-30"></div>
+            </div>
+            <div id="next-Image" class="flex-center bg-Dark-10 size-12 rounded-full border border-Dark-15 cursor-pointer">
+                <svg class="transform rotate-180  size-6"><use href="#arrow-right-mini"></use></svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- properties description -->
+    <section class="lg:container mx-auto grid md:grid-cols-2 items-start px-2 gap-5 xl:gap-[30px] mt-5 xl:mt-20 text-white">
+        <!-- description -->
+        <div class="w-full h-auto bg-Dark-10 p-5 lg:p-6 xl:p-8 rounded-xl">
+            <h1 class="font-IRANYekan-Medium text-lg md:text-xl">توضیحات</h1>
+            <p class="font-IRANYekan-Light text-Dark-60 mt-1.5 text-sm md:text-base leading-7 lg:mt-3.5 line-clamp-13">با ویلای ساحلی آرامش، قطعه‌ای از بهشت خود را کشف کنید. این ملک با پلان باز، چشم‌اندازهای نفس‌گیر اقیانوس از هر اتاق و دسترسی مستقیم به ساحل شنی بکر، مظهر زندگی ساحلی است.</p>
+            <div class="flex flex-wrap sm:flex-nowrap items-center text-2xl gap-x-5 lg:gap-x-2.5 xl:gap-x-5 mt-[50px] text-Dark-60 w-full">
+                <div class="w-auto lg:w-[170px] font-IRANYekan-Medium xl:w-50 lg:text-lg text-nowrap xl:text-2xl">
+                    <div class="flex items-center gap-x-1 xl:gap-x-2 mb-3">
+                        <svg class="size-5 xl:size-6"><use href="#bedrooms"></use></svg>
+                        <h3 class="text-base md:text-lg">اتاق خواب</h3>
+                    </div>
+                    <data class="text-xl lg:text-2xl lg:mt-2 xl:mt-2.5 font-IRANYekan-Light" value="04">{{home.count_of_bedroom}}</data>
+                </div>
+
+                <div class="w-px h-[73px] bg-white/10"></div>
+
+                <div class="w-auto lg:w-[170px] font-IRANYekan-Medium xl:w-50 lg:text-lg text-nowrap xl:text-2xl">
+                    <div class="flex items-center gap-x-1 xl:gap-x-2 mb-3">
+                        <svg class="size-5 xl:size-6"><use href="#bathrooms"></use></svg>
+                        <h3 class="text-base md:text-lg">حمام</h3>
+                    </div>
+                    <data class="text-xl lg:text-2xl lg:mt-2 xl:mt-2.5 font-IRANYekan-Light" value="03">{{home.count_of_bathroom}}</data>
+                </div>
+
+                <div class="w-px h-[73px] bg-white/10"></div>
+
+                <div class="w-auto lg:w-[170px] xl:w-50 text-base md:text-lg text-nowrap xl:text-2xl font-IRANYekan-Medium">
+                    <div class="flex items-center gap-x-1 xl:gap-x-2 mb-3">
+                        <svg class="size-5 xl:size-6"><use href="#meterage"></use></svg>
+                        <h3 class="text-base md:text-lg">متراژ</h3>
+                    </div>
+                    <data class="font-IRANYekan-Light lg:mt-2 xl:mt-2.5" value="2.500">{{home.squre_meters}}</data>
+                    <span class="font-IRANYekan-Light">
+                        فوت مربع
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <!-- features -->
+        <div class="w-full bg-Dark-10 h-auto p-5 lg:p-6 xl:p-8 rounded-xl">
+            <h1 class="font-IRANYekan-Medium text-lg md:text-xl">ویژگی‌ها و امکانات کلیدی</h1>
+            <div class="mt-6 xl:mt-8">
+                {% for item in features %}
+                <div class="flex items-center gap-x-2 font-IRANYekan-Light text-sm md:text-base mt-7 lg:mt-5 xl:mt-[30px] text-justify text-Dark-60 px-4 lg:py-3.5 xl:px-6 xl:py-5 border-r border-r-[#703BF7]">
+                    <svg class="text-white size-6"><use href="#flash"></use></svg>
+                    <p>{{item.feature}}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </section>
+
+    <!-- question answer -->
+    <section class="lg:container mx-auto flex flex-col justify-center p-5 xl:flex-row xl:items-start xl:justify-between gap-x-25 mt-[50px] sm:mt-[70px] md:mt-[85px] lg:mt-[100px] bg-Dark-8 lg:p-[50px] lg:rounded-xl text-white">
+        <div class="w-full xl:max-w-[300px]">
+            <h1 class="font-IRANYekan-Medium text-base sm:text-lg md:text-xl  lg:text-2xl/[45px]">درباره {{home.name}}  پرس و جو کنید</h1>
+            <p class="font-IRANYekan-Light text-sm md:text-base leading-8 mt-3.5 text-Dark-60">به این ملک علاقه‌مند هستید؟ فرم زیر را پر کنید، کارشناسان املاک ما با جزئیات بیشتر، از جمله تعیین وقت بازدید و پاسخ به هر سوالی که دارید، با شما تماس خواهند گرفت.</p>
+        </div>
+        <form action="" method="post" class="w-full max-w-[984px] border border-Dark-15 p-5 rounded-xl mt-10 xl:mt-0">
+           {% csrf_token %}
+            <div class="grid lg:grid-cols-2 gap-5 sm:gap-6 md:gap-7 lg:gap-[30px] font-IRANYekan-Medium text-base sm:text-sm lg:text-xl">
+                <!-- first name -->
+                <div class="grid gap-y-2.5 sm:gap-y-4 md:gap-y-0.5 lg:gap-y-6">
+                 <label for="first-name-input">نام کوچک</label>
+                   {{form.name}}
+                </div>
+                <!-- last name -->
+                <div class="grid gap-y-2.5 sm:gap-y-4 md:gap-y-0.5 lg:gap-y-6">
+                    <label for="last-name-input">نام خانوادگی</label>
+                    {{form.family}}
+                </div>
+                <!-- email -->
+                <div class="grid gap-y-2.5 sm:gap-y-4 md:gap-y-0.5 lg:gap-y-6">
+                    <label for="email-input">ایمیل</label>
+                   {{form.email}}
+                </div>
+                <!-- phone -->
+                <div class="grid gap-y-2.5 sm:gap-y-4 md:gap-y-0.5 lg:gap-y-6">
+                    <label for="phone-input">تلفن</label>
+                    {{form.mobile_number}}
+                </div>
+            </div>
+            <div class="w-full mt-[20px] sm:mt-[25px] lg:mt-[30px]">
+                <h3 class="font-IRANYekan-Medium text-base lg:text-xl">ملک انتخاب شده</h3>
+                <div class="flex items-center justify-between w-full h-[52px] sm:h-[60px] md:h-[68px] lg:h-[72px] bg-Dark-10 mt-4 rounded-lg font-IRANYekan-Light text-sm md:text-base px-5">
+                    <div>
+                        {{form.home}}
+                    </div>
+                    <div>
+                        <svg class="size-6"><use href="#location"></use></svg>
+                    </div>
+                </div>
+            </div>
+            <div class="grid gap-y-4 w-full mt-[20px] sm:mt-[25px] lg:mt-[30px]">
+                <label for="message" class="font-IRANYekan-Medium text-base sm:text-sm lg:text-xl">پیام</label>
+                {{form.message}}
+            </div>
+            <div class="flex flex-col gap-5 min-[700px]:flex-row items-center justify-between w-full mt-[20px] sm:mt-[25px] lg:mt-[30px] text-nowrap">
+
+
+                <button type="submit" class="flex-center font-IRANYekan-Medium rounded-sm w-auto text-sm md:text-base h-[60px] outline-none cursor-pointer bg-[#703BF7] px-[46px]">ارسال پیام</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Comprehensive Pricing Details -->
+     {% if p == 0 %}
+    <section class="lg:container mx-auto bg-Dark-8 p-5 sm:p-7 w-full mt-[50px] sm:mt-[70px] md:mt-[85px] lg:mt-[100px] lg:rounded-xl text-white">
+        <h1 class="font-IRANYekan-Medium text-base sm:text-lg lg:text-2xl">جزئیات جامع قیمت</h1>
+        <p class="mt-3.5 font-IRANYekan-Light text-Dark-60 text-sm md:text-base lg:max-w-[70%] leading-8">در Ashifaye، شفافیت کلید اصلی است. ما می‌خواهیم شما درک روشنی از تمام هزینه‌های مرتبط با سرمایه‌گذاری ملکی خود داشته باشید. در زیر، قیمت‌گذاری ویلای ساحلی Serenity را به تفکیک شرح می‌دهیم تا به شما در تصمیم‌گیری آگاهانه کمک کنیم.</p>
+        <!-- note -->
+        <div class="flex flex-col md:flex-row md:items-center gap-2.5 sm:gap-x-3 md:gap-x-4 lg:gap-x-5 font-IRANYekan-Medium mt-10 sm:mt-14 md:mt-16 px-5 py-6 md:px-7 md:py-8 bg-Dark-10 rounded-xl">
+            <span class="text-lg md:text-xl">توجه</span>
+            <div class="w-ful sm:w-px h-px  sm:h-9 bg-Dark-15"></div>
+            <p class="text-Dark-60 text-sm md:text-base font-IRANYekan-Light">ارقام ارائه شده تخمینی هستند و ممکن است بسته به ملک، موقعیت مکانی و شرایط فردی متفاوت باشند.</p>
+        </div>
+        <!-- main -->
+        <div class="grid lg:grid-cols-14 gap-x-[50px] font-IRANYekan-Medium text-lg text-Dark-60 mt-[50px]">
+
+            <div class="h-[fit-content] text-nowrap xl:col-span-2">
+                <span class="text-sm md:text-base lg:text-lg font-IRANYekan-Light">قیمت لیست</span>
+                <h3 class="font-IRANYekan-Medium mt-5 text-2xl sm:text-3xl md:text-4xl text-white text-nowrap">
+                    <data value="75">{{home.price|intcomma}}</data>
+                    تومان
+                </h3>
+            </div>
+
+            <div class="h-[fit-content] w-full lg:col-span-14 xl:col-span-12 mt-5">
+                <div class="flex flex-col gap-y-10 border border-Dark-15 h-auto w-full rounded-xl p-3 sm:p-5 md:p-7 lg:p-[50px]">
+                    <div class="flex items-center justify-between w-full text-white">
+                        <h1 class="font-IRANYekan-Medium text-lg md:text-xl">هزینه های اضافی</h1>
+                        <button class="font-IRANYekan-Medium bg-Dark-10 text-sm border border-Dark-15 w-[111px] sm:w-[119px] md:w-[127px] lg:w-[139px] h-12 sm:h-13 md:h-14 lg:h-[63px] rounded-lg" type="button">بیشتر بدانید</button>
+                    </div>
+
+                    <div class="w-full h-px bg-Dark-15"></div>
+
+                    <div class="flex flex-col lg:flex-row lg:items-center w-full gap-5">
+                        <div class="w-full md:w-[563px]">
+                            <h3 class="font-IRANYekan-Medium text-sm md:text-base lg:text-lg">مالیات نقل و انتقال اموال</h3>
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-4 mt-5">
+                                <h5 class="text-sm md:text-base lg:text-lg text-white">
+                                    <data value="1.5">{{tax|intcomma}}</data>
+                                    تومان
+                                </h5>
+                                <div class="font-IRANYekan-Light text-sm md:text-base px-3.5 py-2 bg-Dark-10 border border-Dark-15 rounded-full">
+                                    <p>بر اساس قیمت فروش و مقررات محلی</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="w-full lg:w-px h-px lg:h-[86px] bg-Dark-15"></div>
+
+                        <div class="w-full md:w-[563px]">
+                            <h3 class="text-sm md:text-base lg:text-lg">هزینه های حقوقی</h3>
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-4 mt-5">
+                                <h5 class="text-sm md:text-base lg:text-lg text-white">
+                                    <data value="180">{{legal_fees|intcomma}}</data>
+                                    تومان
+                                </h5>
+                                <div class="font-IRANYekan-Light text-sm md:text-base px-3.5 py-2 bg-Dark-10 border border-Dark-15 rounded-full">
+                                    <p>هزینه تقریبی خدمات حقوقی، شامل انتقال سند مالکیت</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-full h-px bg-Dark-15"></div>
+
+                    <div class="flex flex-col lg:flex-row lg:items-center w-full gap-5">
+
+                        <div class="w-full md:w-[563px]">
+                            <h3 class="text-sm md:text-base lg:text-lg">بازرسی خانه</h3>
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-4 mt-5">
+                                <h5 class="text-sm md:text-base lg:text-lg text-white">
+                                    <data value="30">30</data>
+                                    میلیون
+                                </h5>
+                                <div class="font-IRANYekan-Light text-sm md:text-base px-3.5 py-2 bg-Dark-10 border border-Dark-15 rounded-full">
+                                    <p>برای بررسی دقیق توصیه می‌شود</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="w-full lg:w-px h-px lg:h-[86px] bg-Dark-15"></div>
+
+                        <div class="w-full md:w-[563px]">
+                            <h3 class="text-sm md:text-base lg:text-lg">بیمه اموال</h3>
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-4 mt-5">
+                                <h5 class="text-sm md:text-base lg:text-lg text-white">
+                                    <data value="72">{{insurance_cost|intcomma}}</data>
+                                    تومان 
+                                </h5>
+                                <div class="font-IRANYekan-Light text-sm md:text-base px-3.5 py-2 bg-Dark-10 border border-Dark-15 rounded-full">
+                                    <p>هزینه سالانه بیمه جامع اموال</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-full h-px bg-Dark-15"></div>
+
+                    <div class="w-full gap-5">
+                        <div class="w-full">
+                            <h3 class="text-sm md:text-base lg:text-lg">هزینه‌های وام مسکن</h3>
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-4 mt-5">
+                                <h5 class="text-sm md:text-base lg:text-lg text-white">
+                                    متفاوت است
+                                </h5>
+                                <div class="font-IRANYekan-Light text-sm md:text-base px-3.5 py-2 bg-Dark-10 border border-Dark-15 rounded-full">
+                                    <p>در صورت لزوم، برای جزئیات خاص با وام دهنده خود مشورت کنید</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="flex flex-col gap-y-10 border border-Dark-15 h-auto w-full rounded-xl p-3 sm:p-5 md:p-7 lg:p-[50px] mt-[50px]">
+                    <div class="flex items-center justify-between w-full text-white">
+                        <h1 class="font-IRANYekan-Medium text-lg md:text-xl">هزینه های ماهانه</h1>
+                        <button class="bg-Dark-10 text-sm border border-Dark-15 w-[111px] sm:w-[119px] md:w-[127px] lg:w-[139px] h-12 sm:h-13 md:h-14 lg:h-[63px] rounded-lg" type="button">بیشتر بدانید</button>
+                    </div>
+
+                    <div class="w-full h-px bg-Dark-15"></div>
+
+           
+
+                    <div class="w-full h-px bg-Dark-15"></div>
+
+                    <div class="flex flex-col lg:flex-row lg:items-center w-full gap-5">
+                        <div class="w-full">
+                            <h3 class="text-sm md:text-base lg:text-lg">هزینه انجمن صاحبان خانه</h3>
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-4 mt-5">
+                                <h5 class="text-sm md:text-base lg:text-lg text-white">
+                                    <data value="1,8">{{charge|intcomma}}</data>
+                                    تومان 
+                                </h5>
+                                <div class="font-IRANYekan-Light text-sm md:text-base px-3.5 py-2 bg-Dark-10 border border-Dark-15 rounded-full">
+                                    <p>هزینه ماهانه برای نگهداری و امنیت فضای مشترک</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="flex flex-col gap-y-10 border border-Dark-15 h-auto w-full rounded-xl p-3 sm:p-5 md:p-7 lg:p-[50px] mt-[50px]">
+                    <div class="flex items-center justify-between w-full text-white">
+                        <h1 class="font-IRANYekan-Medium text-lg md:text-xl">مجموع هزینه های اولیه</h1>
+                        <button class="bg-Dark-10 text-sm border border-Dark-15 w-[111px] sm:w-[119px] md:w-[127px] lg:w-[139px] h-12 sm:h-13 md:h-14 lg:h-[63px] rounded-lg" type="button">بیشتر بدانید</button>
+                    </div>
+
+                    <div class="w-full h-px bg-Dark-15"></div>
+
+                    <div class="flex flex-col lg:flex-row lg:items-center w-full gap-5">
+                        <div class="w-full md:w-[563px]">
+                            <h3 class="text-sm md:text-base lg:text-lg">قیمت لیست</h3>
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-4 mt-5">
+                                <h5 class="text-sm md:text-base lg:text-lg text-white">
+                                    <data value="75">{{home.price|intcomma}}</data>
+                                    میلیارد
+                                </h5>
+                            </div>
+                        </div>
+
+                        <div class="w-full lg:w-px h-px lg:h-[86px] bg-Dark-15"></div>
+
+                        <div class="w-full md:w-[563px]">
+                            <h3 class="text-sm md:text-base lg:text-lg">هزینه های اضافی</h3>
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-4 mt-5">
+                                <h5 class="text-sm md:text-base lg:text-lg text-white text-nowrap">
+                                    <data value="1,782">1,782</data>
+                                    میلیارد
+                                </h5>
+                                <div class="font-IRANYekan-Light text-sm md:text-base px-3.5 py-2 bg-Dark-10 border border-Dark-15 rounded-full">
+                                    <p>مالیات نقل و انتقال ملک، هزینه‌های قانونی، بازرسی، بیمه</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-full h-px bg-Dark-15"></div>
+
+                    <div class="flex flex-col lg:flex-row lg:items-center w-full gap-5">
+                        <div class="w-full md:w-[563px]">
+                            <h3 class="text-sm md:text-base lg:text-lg">پیش پرداخت</h3>
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-4 mt-5">
+                                <h5 class="text-sm md:text-base lg:text-lg text-white">
+                                    <data value="15">{{down_payment|intcomma}}</data>
+                                    تومان
+                                </h5>
+                                <div class="font-IRANYekan-Light text-sm md:text-base px-3.5 py-2 bg-Dark-10 border border-Dark-15 rounded-full">
+                                    <p>20%</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="w-full lg:w-px h-px lg:h-[86px] bg-Dark-15"></div>
+
+                        <div class="w-full md:w-[563px]">
+                            <h3 class="text-sm md:text-base lg:text-lg">مبلغ وام مسکن</h3>
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-4 mt-5">
+                                <h5 class="text-sm md:text-base lg:text-lg text-white">
+                                    <data value="60">{{loan|intcomma}}</data>
+                                    میلیارد
+                                </h5>
+                                <div class="font-IRANYekan-Light text-sm md:text-base px-3.5 py-2 bg-Dark-10 border border-Dark-15 rounded-full">
+                                    <p>اگر قابل اجرا باشد</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+            </div>
+        </div>
+    </section>
+    {% else %}
+
+    {% endif %}
+
+</main>
+
+
+
+
+{% endblock content %}
+
+
+
+
+
+

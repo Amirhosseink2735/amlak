@@ -1,0 +1,219 @@
+
+{% extends "main_template3.html" %}
+
+
+{% load humanize %}
+
+{% block content %}
+{% if homes %}
+
+
+<main class="custom-container w-full mx-auto mt-10 sm:mt-13 md:mt-16 lg:mt-20 h-auto text-white">
+    <!-- desktop search box -->
+    <section class="lg:container mx-auto hidden lg:flex items-center justify-between gap-x-2 z-30 *:w-full w-full h-[94px] bg-Dark-10 mt-15 rounded-xl p-5">
+        <!-- button -->
+        <div class="flex-center gap-x-2.5">
+            <button type="button" class="flex-center cursor-pointer font-IRANYekan-Medium text-[15px]/[0px] text-Dark-10 bg-Warning border border-Warning w-27 h-[54px] rounded-xl">
+                جستجو
+            </button>
+            <button type="button" class="flex-center cursor-pointer gap-x-1.5 font-IRANYekan-Medium text-[15px]/[0px] border border-white/10 rounded-xl w-27 h-[54px]">
+                فیلتر
+                <svg class="size-4.5"><use href="#adjustments-horizontal"></use></svg>
+            </button>
+        </div>
+        <!-- Keyword -->
+        <div class="flex flex-col justify-between h-[54px] border-r-2 border-r-white/7 ps-4">
+            <label for="search-estate" class="font-IRANYekan-Medium text-[15px] text-Dark-60">کلمه کلیدی</label>
+            <input id="search-estate" type="text" class="outline-none text-white placeholder:text-white font-IRANYekan-Light" placeholder="جستجو کنید">
+        </div>
+        <!-- type -->
+        <div class="relative group flex flex-col justify-between h-[54px] border-r-2 border-r-white/7 ps-4">
+            <span class="font-IRANYekan-Medium text-[15px] text-Dark-60">نوع</span>
+            <div class="flex items-center justify-between cursor-pointer">
+                <span class="font-IRANYekan-Light text-md">همه نوع</span>
+                <svg class="group-hover:rotate-180 transform transition-all delay-300 duration-300 size-5"><use href="#chevron-down"></use></svg>
+            </div>
+            <ul class="absolute top-21 right-0 z-10 invisible opacity-0 group-hover:visible group-hover:opacity-100 transition duration-300 delay-300 h-52 overflow-y-auto bg-Dark-10 w-full rounded-2xl border-t-4 border-t-Primary p-2">
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">همه نوع</li>
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">آپارتمان</li>
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">خانه ویلایی</li>
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">پنت‌هاوس</li>
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">دوبلکس</li>
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">تریپلکس</li>
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">برج مسکونی</li>
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">استودیو</li>
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">لافت</li>
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">مجتمع مسکونی</li>
+            </ul>
+        </div>
+        <!-- status -->
+        <div class="relative group flex flex-col justify-between h-[54px] border-r-2 border-r-white/7 ps-4">
+            <span class="font-IRANYekan-Medium text-[15px] text-Dark-60">وضعیت</span>
+            <div class="flex items-center justify-between cursor-pointer">
+                <span class="font-IRANYekan-Light text-md">همه وضعیت</span>
+                <svg class="group-hover:rotate-180 transform duration-300 delay-300 size-5"><use href="#chevron-down"></use></svg>
+            </div>
+            <ul class="absolute top-21 z-10 right-0 invisible opacity-0 group-hover:visible group-hover:opacity-100 transition duration-300 delay-300 h-auto max-h-52 overflow-y-auto bg-Dark-10 w-full rounded-2xl border-t-4 border-t-Primary p-2">
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">همه وضعیت</li>
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">برای فروش</li>
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">برای رهن</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- search box mobile -->
+    <section class="flex lg:hidden z-30 mx-auto items-center justify-between gap-x-2  *:w-full w-full max-w-[100%] xl:max-w-[86%] h-auto bg-Dark-10 p-2 py-5">
+        <!-- button -->
+        <div class="flex-center gap-x-2.5">
+            <button type="button" class="flex-center cursor-pointer font-IRANYekan-Medium text-xs/[0px] sm:text-md/[0px] text-Dark-10 bg-Warning border border-Warning w-16 h-10 rounded-xl">
+                جستجو
+            </button>
+            <button type="button" class="flex-center cursor-pointer gap-x-1.5 font-IRANYekan-Medium text-xs/[0px] sm:text-md/[0px] border border-white/10 rounded-xl w-16 h-10">
+                فیلتر
+                <svg class="size-4"><use href="#adjustments-horizontal"></use></svg>
+            </button>
+        </div>
+        <!-- Keyword -->
+        <div class="flex flex-col justify-between h-10 border-r-2 border-r-white/7 ps-3">
+            <label for="search-estate-mobile" class="font-IRANYekan-Medium text-xs sm:text-sm text-Dark-60">کلمه کلیدی</label>
+            <input id="search-estate-mobile" type="text" class="text-md outline-none max-w-[150px] text-white placeholder:text-white font-IRANYekan-Light" placeholder="جستجو کنید">
+        </div>
+        <!-- type -->
+        <div id="type-search-box-mobile" class="relative hidden min-[500px]:flex flex-col justify-between h-10 border-r-2 border-r-white/7 ps-3">
+            <span class="font-IRANYekan-Medium text-sm md:text-md text-Dark-60">نوع</span>
+            <div class="flex items-center justify-between cursor-pointer">
+                <span class="font-IRANYekan-Light text-md md:text-lg">همه نوع</span>
+                <svg class="group-hover:rotate-180 transform transition-all delay-300 duration-300 size-5"><use href="#chevron-down"></use></svg>
+            </div>
+            <ul class="absolute top-21 z-30 right-0 invisible opacity-0 transition duration-300 delay-300 h-52 overflow-y-auto bg-Dark-10 w-full rounded-2xl border-t-4 border-t-Primary p-2">
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">همه نوع</li>
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">آپارتمان</li>
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">خانه ویلایی</li>
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">پنت‌هاوس</li>
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">دوبلکس</li>
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">تریپلکس</li>
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">برج مسکونی</li>
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">استودیو</li>
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">لافت</li>
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">مجتمع مسکونی</li>
+            </ul>
+        </div>
+        <!-- status -->
+        <div id="status-search-box-mobile" class="relative group hidden sm:flex flex-col justify-between h-10 border-r-2 border-r-white/7 ps-3">
+            <span class="font-IRANYekan-Medium text-[15px] text-Dark-60">وضعیت</span>
+            <div class="flex items-center justify-between cursor-pointer">
+                <span class="font-IRANYekan-Light text-md">همه وضعیت</span>
+                <svg class="group-hover:rotate-180 transform duration-300 delay-300 size-5"><use href="#chevron-down"></use></svg>
+            </div>
+            <ul class="absolute top-21 z-30 right-0 invisible opacity-0 group-hover:visible group-hover:opacity-100 transition duration-300 delay-300 h-auto max-h-52 overflow-y-auto bg-Dark-10 w-full rounded-2xl border-t-4 border-t-Primary p-2">
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">همه وضعیت</li>
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">برای فروش</li>
+                <li class="font-IRANYekan-Light text-md cursor-pointer py-2">برای رهن</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Featured Properties -->
+    <section class="container mt-10 lg:mt-20 z-0 mx-auto text-Dark-10 px-3">
+        <div class="grid md:grid-cols-2 xl:grid-cols-3 items-center gap-[30px] mt-10">
+            {% for home in homes %}
+            <a href="{% url "homes:listing_detail" slug=home.slug %}" class="relative w-full h-[446px]">
+                <img loading="lazy" src="{{media_url}}{{home.image_name}}" class="size-full rounded-2xl object-cover object-center" alt="property image">
+                <div class="flex flex-col text-white absolute font-IRANYekan-Medium  inset-0 size-full p-5 bg-linear-to-t from-Dark-10/90 to-Dark-10/6 via-black/10 rounded-2xl ">
+                    <div class="flex items-center gap-x-2.5 text-[13px]/[0px]">
+                        <button type="button" class="h-[33px] px-[15px] bg-Success rounded-full">برای {{home.deale_type}}</button>
+                    </div>
+                    <div class="mt-auto w-full self-start">
+                        <h3 class="font-IRANYekan-Medium text-base sm:text-[19px]">{{home.name}}</h3>
+                        <div class="relative flex items-center justify-between gap-x-5 w-full mt-3">
+                            <div class="flex flex-col justify-center gap-y-3">
+                                <p class="font-IRANYekan-Light flex items-center text-sm sm:text-base w-full line-clamp-1 max-w-[300px]">
+                                    <svg class="size-5"><use href="#location"></use></svg>
+                                    <span class="line-clamp-1">
+                                       {{home.full_address}}
+                                    </span>
+                                </p>
+                                <h3 class="font-IRANYekan-Light text-nowrap text-sm sm:text-[21px]">
+                                    <data dir="rtl" value="135.2">{{home.price|intcomma}}</data>
+                                     تومان
+                                </h3>
+
+                            </div>
+                            <div class="absolute left-0 bottom-0 font-IRANYekan-Light text-lg flex flex-col items-end gap-4">
+                                <!-- save -->
+           
+                                <!-- room -->
+                                <span class="flex items-center gap-x-2.5">
+                                    اتاق
+                                    <data value="4">{{home.count_of_room}}</data>
+                                    <svg class="size-6"><use href="#room"></use></svg>
+                                </span>
+                                <!-- bathroom -->
+                                 
+                                <span class="flex items-center gap-x-2.5">
+                                    حمام
+                                    <data value="2">{{home.count_of_bathroom}}</data>
+                                    <svg class="size-6"><use href="#bathroom"></use></svg>
+                                </span>
+                                <!-- meterage -->
+                                <span class="flex items-center gap-x-2.5">
+                                    متر
+                                    <data value="450">{{home.squre_meters}}</data>
+                                    <svg class="size-6"><use href="#meterage"></use></svg>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+
+
+
+
+
+
+
+
+
+
+
+
+{% else %}
+
+
+
+
+
+
+
+<h1 style="color:red;" >ملکی یافت نشد </h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% endif %}
+{% endblock content %}

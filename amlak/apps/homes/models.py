@@ -1,6 +1,7 @@
 from django.db import models
 from django.utils import timezone
 from utils import FileUpload
+from django.urls import reverse
 
 #-------------------------------------------------------------------
 class City(models.Model):
@@ -9,6 +10,23 @@ class City(models.Model):
     slug=models.SlugField(max_length=200,null=True)
     file_upload=FileUpload("images","city")
     image_name=models.ImageField(upload_to=file_upload.upload_to,verbose_name="تصویر شهر",null=True,blank=True)
+    register_date=models.DateField(default=timezone.now,null=True,blank=True)
+    
+    #تابع برای شمارش تعداد خانه هایموجود در هر شهر 
+       
+    def counter_number_of_home(self):
+        count=0
+        for item in self.homes_city.all():
+            
+            count+=1
+        return count
+    
+    def get_absolute_url(self):
+        return reverse("homes:display_city_listing", kwargs={"slug": self.slug})
+    
+    
+    
+    
     class Meta:
         verbose_name="شهر"
         verbose_name_plural='شهر ها '
@@ -31,6 +49,11 @@ class HomeGroup(models.Model):
     is_active=models.BooleanField(default=True,blank=True,verbose_name="وضعیت فعال/غیر فعال")
     group_parent=models.ForeignKey("HomeGroup",on_delete=models.CASCADE,null=True,blank=True,verbose_name="والد گروه",related_name="groups")
     is_active=models.BooleanField(default=True,blank=True,verbose_name="وضعیت فعال/غیر فعال")
+ 
+    
+    
+    
+    
     
     
     class Meta:
@@ -62,10 +85,10 @@ class Homes(models.Model):
     image_name=models.ImageField(upload_to=file_upload.upload_to,verbose_name="تصویر خانه")
     home_group=models.ManyToManyField(HomeGroup,verbose_name="گروه خانه ",related_name="group_of_home")
     DEAL_CHOICES=[
-        ("rent","اجاره"),
-        ("mortage","رهن"),
-        ("sale","فروش"),
-        ("other","سایر"),
+        ("اجاره","اجاره"),
+        ("رهن","رهن"),
+        ("فروش","فروش"),
+        ("سایر","سایر"),
     ]
     deale_type=models.CharField(choices=DEAL_CHOICES,verbose_name="وضعیت فروش",max_length=20,null=True,blank=True)
     price=models.DecimalField(max_digits=20,decimal_places=3,verbose_name="قیمت",null=True,blank=True
@@ -79,28 +102,6 @@ class Homes(models.Model):
     class Meta:
         verbose_name='خانه '
         verbose_name_plural="خانه ها "
-
-#-------------------------------------------------------------------
-
-#class DealType(models.Model):
-    #home=models.ForeignKey(Homes,on_delete=models.CASCADE,related_name="deals")
-    #DEAL_CHOICES=[
-        #("rent","اجاره"),
-        #("mortage","رهن"),
-        #("sale","فروش"),
-        #("other","سایر"),
-    #]
-    #deale_type=models.CharField(choices=DEAL_CHOICES,verbose_name="وضعیت فروش",max_length=20)
-   # price=models.DecimalField(max_digits=20,decimal_places=3,null=True,blank=True,verbose_name="قیمت")
-    #rent_price=models.DecimalField(max_digits=15,decimal_places=3,null=True,blank=True,verbose_name="اجاره ماهانه")
-
-    #def __str__(self):
-       #return f"{self.home}"
-    
-    
-    #class Meta:
-        #verbose_name="نوع قرارداد"
-        #verbose_name_plural="نوع قرار دادها "
 
 #-------------------------------------------------------------------
 
@@ -167,7 +168,22 @@ class HomeGallery(models.Model):
 
 #-------------------------------------------------------------------
 
-
+class About(models.Model):
+    name=models.CharField(verbose_name="نام  ",null=True,blank=True,max_length=30)
+    family=models.CharField(verbose_name="فامیلی",null=True,blank=True,max_length=30)
+    email=models.CharField(verbose_name="ایمیل",null=True,blank=True,max_length=30)
+    mobile_number=models.CharField(verbose_name="تلفن",max_length=30)
+    home=models.ForeignKey(Homes,on_delete=models.CASCADE,verbose_name="خانه انتخاب شده",related_name="selected_home")
+    message=models.TextField(verbose_name="پیام")
+    is_call=models.BooleanField(verbose_name="وضعیت تماس ",default=False)
+    
+    
+    class Meta:
+        verbose_name="پیام کاربران"
+        verbose_name_plural="پیام های کاربران"
+        
+    def __str__(self):
+        return f"{self.name} = {self.message}"
 
 
 

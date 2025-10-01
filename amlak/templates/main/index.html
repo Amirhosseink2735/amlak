@@ -1,65 +1,15 @@
 {% extends "main_template.html" %}
 
-
+{% load render_partial %}
 
 
 {% block content %}
 
 <main class="w-full mx-auto mt-20 lg:mt-15 h-auto">
     <!-- find property in these cities -->
-    <section class="container w-full px-3 mx-auto">
-        <h1 class="font-IRANYekan-Bold text-Dark-15 text-2xl md:text-3xl text-center">یافتن ملک در این شهرها</h1>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 mt-10 text-white font-IRANYekan-Medium">
-            <!-- new york -->
-            <a href="#" class="relative sm:col-span-2 h-100">
-                <img loading="lazy" src="{{media_url}}Image/city/NewYork.png" alt="city image" class="size-full object-center object-cover rounded-2xl">
-                <div class="flex flex-col justify-end gapy-2.5 absolute inset-0 size-full bg-black/35 rounded-2xl p-10">
-                    <span class="font-IRANYekan-Light text-base">8 ملک</span>
-                    <h2 class="text-3xl">نیویورک</h2>
-                </div>
-            </a>
-            <!-- Chicago -->
-            <a href="#" class="relative h-100">
-                <img loading="lazy" src="{{media_url}}Image/city/Chicago.png" alt="city image" class="size-full object-center object-cover rounded-2xl">
-                <div class="flex flex-col justify-end gapy-2.5 absolute inset-0 size-full bg-black/35 rounded-2xl p-10">
-                    <span class="font-IRANYekan-Light text-base">2 ملک</span>
-                    <h2 class="text-3xl">شیکاگو</h2>
-                </div>
-            </a>
-            <!-- Los Angeles -->
-            <a href="#" class="relative h-100">
-                <img loading="lazy" src="{{media_url}}Image/city/LosAngeles.png" alt="city image" class="size-full object-center object-cover rounded-2xl">
-                <div class="flex flex-col justify-end gapy-2.5 absolute inset-0 size-full bg-black/35 rounded-2xl p-10">
-                    <span class="font-IRANYekan-Light text-base">1 ملک</span>
-                    <h2 class="text-3xl">لس آنجلس</h2>
-                </div>
-            </a>
-            <!-- San Diego -->
-            <a href="#" class="relative h-100">
-                <img loading="lazy" src="{{media_url}}Image/city/NewYork.png" alt="city image" class="size-full object-center object-cover rounded-2xl">
-                <div class="flex flex-col justify-end gapy-2.5 absolute inset-0 size-full bg-black/35 rounded-2xl p-10">
-                    <span class="font-IRANYekan-Light text-base">1 ملک</span>
-                    <h2 class="text-3xl">سن دیگو</h2>
-                </div>
-            </a>
-            <!-- Florida -->
-            <a href="#" class="relative h-100">
-                <img loading="lazy" src="{{media_url}}Image/city/Florida.png" alt="city image" class="size-full object-center object-cover rounded-2xl">
-                <div class="flex flex-col justify-end gapy-2.5 absolute inset-0 size-full bg-black/35 rounded-2xl p-10">
-                    <span class="font-IRANYekan-Light text-base">3 ملک</span>
-                    <h2 class="text-3xl">فلوریدا</h2>
-                </div>
-            </a>
-            <!-- Miami -->
-            <a href="#" class="relative sm:col-span-2 h-100">
-                <img loading="lazy" src="{{media_url}}Image/city/Miami.png" alt="city image" class="size-full object-center object-cover rounded-2xl">
-                <div class="flex flex-col justify-end gapy-2.5 absolute inset-0 size-full bg-black/35 rounded-2xl p-10">
-                    <span class="font-IRANYekan-Light text-base">2 ملک</span>
-                    <h2 class="text-3xl">میامی</h2>
-                </div>
-            </a>
-        </div>
-    </section>
+
+    {% render_partial "homes:show_city" %}
+
     <!-- Best Property -->
     <section class="custom-container select-none w-full mx-auto bg-Dark-10 mt-20 sm:px-[80px] md:px-[120px] lg:px-[160px] py-[20px] sm:py-[40px] md:py-[80px] lg:py-[165px] text-white">
         <h1 class="font-IRANYekan-Bold text-center text-2xl md:text-3xl select-text">بهترین ملک ها</h1>

@@ -1,0 +1,37 @@
+<!doctype html>
+{% load static %}
+
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="shortcut icon" href="{{media_url}}Image/logo/Logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="{% static "src/tailwind.css" %}">
+    <title>قالب املاک اشیفای</title>
+</head>
+
+<body>
+    {% include "partials/messages.html" %}
+    {% include "partials/navbar.html" %}
+
+    {% block content %}
+    
+    
+    {% endblock content %}
+
+{% include "partials/footer2.html" %}
+<!-- =================== swiper bundle v 11.2.10 =================== -->
+<script src="{% static "public/scripts/swiper-bundle.min.js" %}"></script>
+<!-- =================== sliders =================== -->
+<script src="{% static "public/scripts/slider.js" %}"></script>
+
+<script type="module" src="{% static "public/scripts/App.js" %}"></script>
+</body>
+</html>
+
+
+
+
+
+

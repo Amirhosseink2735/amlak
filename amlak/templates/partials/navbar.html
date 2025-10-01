@@ -1,0 +1,94 @@
+<header class="custom-container relative w-full h-auto mx-auto text-white bg-Dark-10">
+    <!-- navbar desktop-->
+    <nav class="hidden lg:flex items-center justify-between top-0 right-0 left-0 w-full xl:max-w-[96%] h-[82px] px-10 xl:px-15 mx-auto font-IRANYekan-Light text-xl text-nowrap">
+        <!-- register estate -->
+        <div class="flex items-center gap-x-5">
+            {% if user.is_authenticated %}
+            <a href="{% url "accounts:logout_user" %}" class="flex-center size-10 border border-white rounded-full">
+                خروج
+            </a>
+            {% else %}
+            <a class="border border-white px-8 py-2 rounded-full text-base" href="#">ثبت اگهی</a>
+            <a href="{% url "accounts:checkuser" %}" class="flex-center size-10 border border-white rounded-full">
+                <svg class="size-5"><use href="#user"></use></svg>
+            </a>
+            {% endif %}
+        </div>
+
+        <!-- list -->
+        <ul class="flex items-center gap-x-6 *:select-text ">
+            <li><a href="{% url "main:index" %}">خانه</a></li>
+            <li><a href="./about.html">در باره ما</a></li>
+            <li><a href="./property.html">ملک ها</a></li>
+            <li><a href="./contact.html">تماس با ما</a></li>
+            <li><a href="./blogs.html?s=default">مقالات</a></li>
+        </ul>
+
+        <!-- logo -->
+        <div class="size-12 min-w-12 max-w-12">
+            <img loading="lazy" src="{{media_url}}Image/logo/Logo.png" alt="logo" class="size-12">
+        </div>
+    </nav>
+    <!-- navbar mobile -->
+    <nav class="lg:hidden flex items-center justify-between top-0 right-0 left-0 w-full xl:max-w-[96%] h-[82px] px-5 sm:px-7 md:px-9 mx-auto">
+        <!-- menu -->
+        <div id="show-right-menu" class="flex-center size-12">
+            <svg class="size-8 cursor-pointer"><use href="#bars-3"></use></svg>
+        </div>
+
+        <!-- logo -->
+        <div class="flex-center size-12 min-w-12 max-w-12">
+            <img loading="lazy" src="{{media_url}}Image/logo/Logo.png" alt="logo" class="size-12">
+        </div>
+
+
+        <!-- register estate-->
+        <a class="border border-white px-6 py-2 rounded-full text-sm font-IRANYekan-Light" href="#">ثبت اگهی</a>
+    </nav>
+    
+	<!-- right menu mobile -->
+    <div id="right-mobile-menu" class="fixed top-0 right-0 bottom-0 w-72 transform translate-x-72 transition-transform duration-300 bg-Dark-8 h-screen lg:hidden z-50 py-4 shadow-md">
+        <!-- header -->
+        <div class="flex items-center justify-between pb-4 px-4 border-b-2 border-b-Dark-15">
+            <!-- logo -->
+            <div>
+                <img loading="lazy" src="{{media_url}}Image/logo/Logo.png" alt="logo" class="size-12">
+            </div>
+            <!-- close-->
+            <span id="close-right-menu">
+                    <svg class="size-6 cursor-pointer text-white"><use href="#x-mark"></use></svg>
+                </span>
+        </div>
+        <!-- list -->
+        <ul class="flex flex-col gap-y-2 justify-center px-4 font-IRANYekan-Light text-Dark-60 text-md mt-4">
+            <li class="flex items-center py-2 gap-x-2">
+                <svg class="size-5"><use href="#home"></use></svg>
+                <a href="./index.html">خانه</a>
+            </li>
+            <li class="flex items-center py-2 gap-x-2">
+                <svg class="size-5"><use href="#user"></use></svg>
+                <a href="#">حساب کاربری</a>
+            </li>
+            <li class="flex items-center py-2 gap-x-2">
+                <svg class="size-5"><use href="#receipt-percent"></use></svg>
+                <a href="#">آگهی‌های من</a>
+            </li>
+            <li class="flex items-center py-2 gap-x-2">
+                <svg class="size-5"><use href="#book-mark"></use></svg>
+                <a href="#">آگهی‌های ذخیره‌شده</a>
+            </li>
+            <li class="flex items-center py-2 gap-x-2">
+                <svg class="size-5"><use href="#check-badge"></use></svg>
+                <a href="./blogs.html?s=default">مقالات</a>
+            </li>
+            <li class="flex items-center py-2 gap-x-2">
+                <svg class="size-5"><use href="#users"></use></svg>
+                <a href="#">درباره ما</a>
+            </li>
+            <li class="flex items-center py-2 gap-x-2">
+                <svg class="size-5"><use href="#phone"></use></svg>
+                <a href="#">تماس با ما</a>
+            </li>
+        </ul>
+    </div>
+</header>
