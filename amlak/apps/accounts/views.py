@@ -1,7 +1,7 @@
 from django.shortcuts import render,redirect,get_object_or_404
 from apps.accounts.models import Customuser
 from django.views import View
-from .forms import CheckUserForm,RegisterForm,LoginUserForm
+from .forms import CheckUserForm,RegisterForm,LoginUserForm,ForgotPaawordForm,VerifyUserForm,ChangePasswordForm
 from django.contrib import messages
 from utils import create_random_code
 from django.contrib.auth import login,logout,authenticate
@@ -95,8 +95,8 @@ class LoginUser(View):
         if form.is_valid():
             cd=form.cleaned_data
 
-            user=authenticate(username=cd["mobile_number"],password=cd["password1"])
-
+            user=authenticate(request,mobile_number=cd["mobile_number"],password=cd["password1"])
+            print(user)
             if user:
                 next_url=request.GET.get("next")
                 login(request,user)    
@@ -122,11 +122,115 @@ def logout_user(request):
     logout(request)
     messages.error(request,"خارج شدید !!!","danger")
     return redirect("main:index")
+#----------------------------------------------------------------  
+#کلاس برای تغییر رمز کاربر 
+class ChangePassword(View):
+    def get(self,request):
+        form=ChangePasswordForm()
+        return render(request,"accounts/change_password.html",{"form":form})
+
+    def post(self,request):
+        form=ChangePasswordForm(request.POST)
+        user_session=request.session["user_session"]
+        if form.is_valid():
+            cd=form.cleaned_data
+            
+            if cd["password1"]==cd['password2']:
+                user=Customuser.objects.get(mobile_number=user_session["mobile_number"])
+                if not  check_password(cd["password1"],user.password):    
+                    user.set_password(cd["password1"])
+                    user.save()
+                    messages.success(request,"رمز عبور با موفقیت تغییر کرد ","success")
+                    return redirect("accounts:login")
+                else:
+                    messages.error(request,"رمز عبور جدید با قبلی یکسان است ")
+                    return redirect("accounts:login")
+            else:
+                messages.error(request,"رمز عبور و تکرار ان یکسان نیست ","danger")
+                return redirect("accounts:change_password")
+        else:
+            messages.error(request,"فرم معتبر نمیباشد ")
+            return redirect("accounts:change_password")
+
+
+
+
+
+
 
 
     
 #----------------------------------------------------------------  
-     
+#کلاس برای گرفتن کد فعالسازی 
+class VerifyUser(View):
+    def get(self,request):
+        form=VerifyUserForm()
+        user_session=request.session["user_session"]
+        mobile_number=user_session["mobile_number"]
+        context={
+            "form":form,
+            "mobile_number":mobile_number
+        }
+        
+        return render(request,"accounts/verify_user.html",context)
+    
+    
+    def post(self,request):
+        form=VerifyUserForm(request.POST)
+        if form.is_valid():
+            cd=form.cleaned_data
+            user_session=request.session["user_session"]
+            user=get_object_or_404(Customuser,mobile_number=user_session["mobile_number"])
+            if user.active_code==cd["active_code"]:
+                user.active_code=create_random_code(5)
+                user.save()
+                messages.success(request,"کد فعالسازی درست است لطفا رمز عبور جدید و تکرار ان را وارد کنید","success")
+                return redirect("accounts:change_password")
+            else:
+                messages.error(request,"کد فعالسازی اشتباه میباشد ")
+                return redirect("accounts:verify_user")
+        else:
+            messages.error(request,"فرم معتبر نمیباشد")
+            return redirect("accounts:verify_user")
+            
+
+
+
+
+
+
+
+
+#----------------------------------------------------------------  
+#کلاس فراموشی رمز عبور 
+class ForgotPassword(View):
+    def get(self,request):
+        form=ForgotPaawordForm()
+        return render(request,"accounts/forgot_password.html",{"form":form})
+    
+    
+    def post(self,request):
+        form=ForgotPaawordForm(request.POST)
+        if form.is_valid():
+            cd=form.cleaned_data
+            
+            user=get_object_or_404(Customuser,mobile_number=cd["mobile_number"])
+            user.active_code=create_random_code(5)
+            user.save()
+            request.session["user_session"]={
+                "mobile_number":cd["mobile_number"],
+            }
+            
+            messages.success(request,"لطفا شماره پنج رقمی ارسالی را وارد کنید ","success")
+            return redirect("accounts:verify_user")
+
+      
+  #----------------------------------------------------------------  
+  
+  
+  
+  
+  
      
      
      
