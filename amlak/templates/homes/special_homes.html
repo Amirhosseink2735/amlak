@@ -1,0 +1,65 @@
+    {% load humanize %}
+    <section class="container mt-20 mx-auto text-Dark-10 px-3">
+        <div class="flex items-center text-nowrap justify-between">
+            <h2 class="font-IRANYekan-Bold text-xl md:text-2xl lg:text-3xl text-Dark-15">ویژگی های ویژه</h2>
+            <div class="flex items-center gap-x-3 sm:gap-x-4 md:gap-x-5 lg:gap-x-6 font-IRANYekan-Medium *:cursor-pointer text-xs lg:text-base/[0px] text-Dark-10">
+                <button class="p-2 sm:p-3 md:p-4 lg:p-5 border border-Dark-10 rounded-full" type="button">تمامی املاک</button>
+                <button type="button">برای فروش</button>
+                <button type="button">برای رهن</button>
+            </div>
+        </div>
+        <div class="grid md:grid-cols-2 xl:grid-cols-3 items-center gap-[30px] mt-10">
+            {% for home in homes %}
+            <a href="{% url "homes:listing_detail" slug=home.slug %}" class="relative w-full h-[446px]">
+                <img loading="lazy" src="{{media_url}}{{home.image_name}}" class="size-full rounded-2xl object-cover object-center" alt="property image">
+                <div class="flex flex-col text-white absolute font-IRANYekan-Medium  inset-0 size-full p-5 bg-linear-to-t from-Dark-10/90 to-Dark-10/6 via-black/10 rounded-2xl ">
+                    <div class="flex items-center gap-x-2.5 text-[13px]/[0px]">
+                        <button type="button" class="h-[33px] px-[15px] bg-Success rounded-full">برای {{home.deale_type}}</button>
+                    </div>
+                    <div class="mt-auto w-full self-start">
+                        <h3 class="font-IRANYekan-Medium text-base sm:text-[19px]">{{home.name}}</h3>
+                        <div class="relative flex items-center justify-between gap-x-5 w-full mt-3">
+                            <div class="flex flex-col justify-center gap-y-3">
+                                <p class="flex items-center text-sm sm:text-base w-full line-clamp-1 max-w-[300px]">
+                                    <svg class="size-5"><use href="#location"></use></svg>
+                                    <span class="line-clamp-1">
+                                        {{home.full_address}}
+                                    </span>
+                                </p>
+                                <h3 class="font-IRANYekan-Light text-nowrap text-sm sm:text-[21px]">
+                                    <data dir="rtl" value="135.2">{{home.price|intcomma}}</data>
+                                     تومان
+                                </h3>
+
+                            </div>
+                            <div class="absolute left-0 bottom-0 font-IRANYekan-Light text-lg flex flex-col items-end gap-4">
+                                <!-- save -->
+
+                                <!-- room -->
+                                <span class="flex items-center gap-x-2.5">
+                                    اتاق
+                                    <data value="4">{{home.count_of_bedroom}}</data>
+                                    <svg class="size-6"><use href="#room"></use></svg>
+                                </span>
+                                <!-- bathroom -->
+                                <span class="flex items-center gap-x-2.5">
+                                    حمام ودسشویی
+                                    <data value="2">{{home.count_of_bathroom}}</data>
+                                    <svg class="size-6"><use href="#bathroom"></use></svg>
+                                </span>
+                                <!-- meterage -->
+                                 
+                                <span class="flex items-center gap-x-2.5">
+                                    متر
+                                    <data value="450">{{home.squre_meters}}</data>
+                                    <svg class="size-6"><use href="#meterage"></use></svg>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+
+        </div>
+    </section>

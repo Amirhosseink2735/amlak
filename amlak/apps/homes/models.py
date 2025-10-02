@@ -74,6 +74,7 @@ class Homes(models.Model):
     count_of_bedroom=models.IntegerField(verbose_name="تعداد اتاق خواب",default=1)
     count_of_bathroom=models.IntegerField(verbose_name="تعداد توالت و حمام",default=1)
     description=models.TextField(verbose_name="توضیحات ",null=True,blank=True)
+    pishnahad=models.BooleanField(default=False,verbose_name="وضعیت برای قرار گیریی در لیست ویزگی های ویزه")
     is_active=models.BooleanField(verbose_name="وضعیت فعال/غیر فعال",default=True)
     full_address=models.TextField(verbose_name="ادرس کامل")
     city=models.ForeignKey(City,on_delete=models.CASCADE,verbose_name="شهر خانه",related_name="homes_city")

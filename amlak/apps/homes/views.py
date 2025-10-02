@@ -118,7 +118,10 @@ class Listing_Detail(View):
 
 #-------------------------------------------------------------
 
-
+#کلاس برای انهایی ک ویزه هستند
+def special_home(request):
+    homes=Homes.objects.filter(Q(is_active=True) & Q(pishnahad=True))[:6]
+    return render(request,"homes/special_homes.html",{"homes":homes})
 
 
 
