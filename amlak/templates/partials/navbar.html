@@ -8,7 +8,7 @@
                 خروج
             </a>
             {% else %}
-            <a class="border border-white px-8 py-2 rounded-full text-base" href="#">ثبت اگهی</a>
+    
             <a href="{% url "accounts:checkuser" %}" class="flex-center size-10 border border-white rounded-full">
                 <svg class="size-5"><use href="#user"></use></svg>
             </a>
@@ -18,10 +18,9 @@
         <!-- list -->
         <ul class="flex items-center gap-x-6 *:select-text ">
             <li><a href="{% url "main:index" %}">خانه</a></li>
-            <li><a href="./about.html">در باره ما</a></li>
-            <li><a href="./property.html">ملک ها</a></li>
-            <li><a href="./contact.html">تماس با ما</a></li>
-            <li><a href="./blogs.html?s=default">مقالات</a></li>
+
+            <li><a href="{% url "homes:all_home" %}">ملک ها</a></li>
+
         </ul>
 
         <!-- logo -->

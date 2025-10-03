@@ -124,4 +124,31 @@ def special_home(request):
     return render(request,"homes/special_homes.html",{"homes":homes})
 
 
+#---------------------------------------------------------------------
+
+#کلاس برای نمایش تمام خانه ها بر اساس تارخ ثبت ان 
+class All_Home(View):
+    def get(self,request):
+        homes=Homes.objects.filter(Q(is_active=True)).order_by("-register_date")[:30]
+        return render(request,"homes/all_home.html",{"homes":homes})
+
+
+
+#---------------------------------------------------------------------
+
+#بهترین ملک
+def best_home1(request):
+    homes=Homes.objects.filter(Q(is_active=True)& Q(best_home=True)).order_by("-register_date")[:1]
+
+    return render(request,"homes/best_home.html",{"homes":homes})
+
+
+#----------------------------------------------------------------------
+
+
+
+
+
+
+
 

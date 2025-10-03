@@ -1,0 +1,58 @@
+    {% load humanize %}
+    {% for home in homes %}
+    <section class="custom-container select-none w-full mx-auto bg-Dark-10 mt-20 sm:px-[80px] md:px-[120px] lg:px-[160px] py-[20px] sm:py-[40px] md:py-[80px] lg:py-[165px] text-white">
+        <h1 class="font-IRANYekan-Bold text-center text-2xl md:text-3xl select-text">بهترین ملک ها</h1>
+        <p class="font-IRANYekan-Light text-sm mt-5 md:text-lg text-center select-text">«زندگی در کلاس جهانی، از همین‌جا آغاز می‌شود.»</p>
+
+        <div  class="grid grid-cols-1 xl:grid-cols-2 gap-[30px] w-full h-auto mt-9">
+            <!-- banner -->
+            <div class="relative w-full min-h-[444px] h-full">
+                <img href="{% url "homes:listing_detail" slug=home.slug %}" loading="lazy" src="{{media_url}}{{home.image_name}}" class="sm:rounded-2xl object-center object-cover size-full" alt="property image">
+                <!-- overlay -->
+                <div class="flex flex-col absolute sm:rounded-2xl inset-0 size-full bg-linear-to-t from-black/90 to-Dark-10/60 via-Dark-10/10 p-5 sm:p-10">
+                    <!-- description -->
+                    <div class="flex items-center gap-x-2.5 font-IRANYekan-Medium">
+                        <button type="button" class="px-3.5 h-[33px] text-center rounded-[33px] bg-Success text-[13px]/[0px]">برای {{home.deale_type}}</button>
+                        <button type="button" class="px-3.5 h-[33px] text-center rounded-[33px] bg-Warning text-Dark-10 text-[13px]/[0px]">برجسته</button>
+                    </div>
+                    <div class="flex flex-col mt-auto text-nowrap">
+                       <a href="{% url "homes:listing_detail" slug=home.slug %}"> <h2  class="font-IRANYekan-Medium text-xl md:text-[26px]">{{home.name}}</h2></a>
+                        <div class="flex items-center gap-x-2.5 mt-4">
+                            <svg class="size-5"><use href="#location"></use></svg>
+                            <span class="font-IRANYekan-Light text-base">{{home.full_address}}</span>
+                        </div>
+                        <div class="relative flex flex-col sm:flex-row sm:items-center gap-x-15 mt-5">
+
+                            <div class="absolute bottom-0 left-0 font-IRANYekan-Light text-lg flex flex-col sm:flex-row items-end sm:items-center gap-4">
+                                <!-- room -->
+                                <span id="room" class="flex items-center gap-x-2.5">
+                                    اتاق
+                                    <data value="4">{{home.count_of_bedroom}}</data>
+                                    <svg class="size-6"><use href="#room"></use></svg>
+                                </span>
+                                <div class="hidden sm:block w-px h-5 bg-white"></div>
+                                <!-- bathroom -->
+                                <span id="bathroom" class="flex items-center gap-x-2.5">
+                                    حمام و دسشویی
+                                    <data value="4">{{home.count_of_bathroom}}</data>
+                                    <svg class="size-6"><use href="#bathroom"></use></svg>
+                                </span>
+                                <div class="hidden sm:block w-px h-5 bg-white"></div>
+                                <!-- meterage -->
+                                <span id="meterage" class="flex items-center gap-x-2.5">
+                                    متر
+                                    <data value="380">{{home.squre_meters}}</data>
+                                    <svg class="size-6"><use href="#meterage"></use></svg>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- image preview strip -->
+
+        </div>
+    </section>
+
+
+    {% endfor %}

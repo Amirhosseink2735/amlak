@@ -1,0 +1,96 @@
+
+{% extends "main_template3.html" %}
+
+
+{% load humanize %}
+
+{% block content %}
+{% if homes %}
+
+
+<main class="custom-container w-full mx-auto mt-10 sm:mt-13 md:mt-16 lg:mt-20 h-auto text-white">
+
+    <!-- Featured Properties -->
+    <section class="container mt-10 lg:mt-20 z-0 mx-auto text-Dark-10 px-3">
+        <div class="grid md:grid-cols-2 xl:grid-cols-3 items-center gap-[30px] mt-10">
+            {% for home in homes %}
+            <a href="{% url "homes:listing_detail" slug=home.slug %}" class="relative w-full h-[446px]">
+                <img loading="lazy" src="{{media_url}}{{home.image_name}}" class="size-full rounded-2xl object-cover object-center" alt="property image">
+                <div class="flex flex-col text-white absolute font-IRANYekan-Medium  inset-0 size-full p-5 bg-linear-to-t from-Dark-10/90 to-Dark-10/6 via-black/10 rounded-2xl ">
+                    <div class="flex items-center gap-x-2.5 text-[13px]/[0px]">
+                        <button type="button" class="h-[33px] px-[15px] bg-Success rounded-full">برای {{home.deale_type}}</button>
+                    </div>
+                    <div class="mt-auto w-full self-start">
+                        <h3 class="font-IRANYekan-Medium text-base sm:text-[19px]">{{home.name}}</h3>
+                        <div class="relative flex items-center justify-between gap-x-5 w-full mt-3">
+                            <div class="flex flex-col justify-center gap-y-3">
+                                <p class="font-IRANYekan-Light flex items-center text-sm sm:text-base w-full line-clamp-1 max-w-[300px]">
+                                    <svg class="size-5"><use href="#location"></use></svg>
+                                    <span class="line-clamp-1">
+                                       {{home.full_address}}
+                                    </span>
+                                </p>
+                                <h3 class="font-IRANYekan-Light text-nowrap text-sm sm:text-[21px]">
+                                    <data dir="rtl" value="135.2">{{home.price|intcomma}}</data>
+                                     تومان
+                                </h3>
+
+                            </div>
+                            <div class="absolute left-0 bottom-0 font-IRANYekan-Light text-lg flex flex-col items-end gap-4">
+                                <!-- save -->
+           
+                                <!-- room -->
+                                <span class="flex items-center gap-x-2.5">
+                                    اتاق
+                                    <data value="4">{{home.count_of_bedroom}}</data>
+                                    <svg class="size-6"><use href="#room"></use></svg>
+                                </span>
+                                <!-- bathroom -->
+                                 
+                                <span class="flex items-center gap-x-2.5">
+                                    حمام
+                                    <data value="2">{{home.count_of_bathroom}}</data>
+                                    <svg class="size-6"><use href="#bathroom"></use></svg>
+                                </span>
+                                <!-- meterage -->
+                                <span class="flex items-center gap-x-2.5">
+                                    متر
+                                    <data value="450">{{home.squre_meters}}</data>
+                                    <svg class="size-6"><use href="#meterage"></use></svg>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+</main>
+
+
+
+
+
+
+
+
+
+
+
+
+{% else %}
+
+
+
+
+
+
+
+<h1 style="color:red;" >ملکی یافت نشد </h1>
+
+
+
+
+{% endif %}
+{% endblock content %}
